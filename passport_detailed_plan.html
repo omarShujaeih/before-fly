@@ -1,0 +1,522 @@
+
+<h2 class="sr-only">Detailed project plan — every feature mapped to its API and team member</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.wrap{padding:1rem 0 2rem;font-size:13px;}
+.sec-label{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.07em;margin:2rem 0 .75rem;display:flex;align-items:center;gap:6px;}
+.sec-label i{font-size:14px;}
+
+/* member header strip */
+.mstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1.5rem;}
+.mhead{border-radius:var(--border-radius-lg);padding:.875rem 1rem;}
+.mh1{background:#EEEDFE;border:0.5px solid #AFA9EC;}
+.mh2{background:#E1F5EE;border:0.5px solid #5DCAA5;}
+.mh3{background:#FAECE7;border:0.5px solid #F0997B;}
+.mhead-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;}
+.av1{background:#534AB7;color:#fff;}
+.av2{background:#0F6E56;color:#fff;}
+.av3{background:#993C1D;color:#fff;}
+.mname{font-size:13px;font-weight:500;}
+.n1{color:#3C3489;} .n2{color:#085041;} .n3{color:#712B13;}
+.mrole{font-size:11px;margin-left:40px;}
+.r1{color:#534AB7;} .r2{color:#0F6E56;} .r3{color:#993C1D;}
+.mstats{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;}
+.mstat{font-size:10px;padding:2px 7px;border-radius:var(--border-radius-md);font-weight:500;}
+.ms1{background:rgba(83,74,183,.15);color:#3C3489;}
+.ms2{background:rgba(15,110,86,.15);color:#085041;}
+.ms3{background:rgba(153,60,29,.15);color:#712B13;}
+
+/* feature table */
+.ftable{width:100%;border-collapse:collapse;font-size:12px;}
+.ftable th{text-align:left;padding:7px 10px;font-size:10px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--color-border-tertiary);background:var(--color-background-secondary);}
+.ftable td{padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;color:var(--color-text-secondary);line-height:1.5;}
+.ftable tr:last-child td{border-bottom:none;}
+.ftable tr:hover td{background:var(--color-background-secondary);}
+.who{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0;}
+.w1{background:#EEEDFE;color:#3C3489;}
+.w2{background:#E1F5EE;color:#085041;}
+.w3{background:#FAECE7;color:#712B13;}
+.api-tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:var(--border-radius-md);font-weight:500;margin:1px 2px 1px 0;white-space:nowrap;}
+.at-purple{background:#EEEDFE;color:#3C3489;}
+.at-teal{background:#E1F5EE;color:#085041;}
+.at-coral{background:#FAECE7;color:#712B13;}
+.at-amber{background:#FAEEDA;color:#633806;}
+.at-blue{background:#E6F1FB;color:#0C447C;}
+.at-pink{background:#FBEAF0;color:#72243E;}
+.at-green{background:#EAF3DE;color:#27500A;}
+.method{font-size:10px;font-weight:500;padding:1px 6px;border-radius:3px;font-family:var(--font-mono);margin-right:4px;}
+.get{background:#E1F5EE;color:#085041;}
+.post{background:#EEEDFE;color:#3C3489;}
+.endpoint{font-family:var(--font-mono);font-size:10px;color:var(--color-text-tertiary);display:block;margin-top:3px;word-break:break-all;}
+.feat-name{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;}
+.feat-desc{font-size:11px;color:var(--color-text-secondary);}
+.file-tag{font-size:10px;padding:1px 6px;border-radius:3px;font-family:var(--font-mono);border:0.5px solid var(--color-border-tertiary);color:var(--color-text-tertiary);}
+.section-divider{height:1px;background:var(--color-border-tertiary);margin:2rem 0 1.5rem;}
+.complexity{display:flex;gap:2px;align-items:center;}
+.cb{width:8px;height:8px;border-radius:2px;}
+.cb-fill{background:var(--color-text-primary);}
+.cb-empty{background:var(--color-border-tertiary);}
+
+/* code blocks */
+.code-row{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem;font-family:var(--font-mono);font-size:11px;color:var(--color-text-secondary);margin:4px 0;line-height:1.7;border:0.5px solid var(--color-border-tertiary);}
+.code-row .ck{color:var(--color-text-info);}
+.code-row .cv{color:var(--color-text-success);}
+
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:0;}
+.tl-row{display:grid;grid-template-columns:80px 20px 1fr;gap:0 10px;align-items:stretch;}
+.tl-day{font-size:11px;font-weight:500;color:var(--color-text-secondary);padding:10px 0;text-align:right;white-space:nowrap;}
+.tl-lw{display:flex;flex-direction:column;align-items:center;}
+.tl-dot{width:10px;height:10px;border-radius:50%;margin-top:12px;flex-shrink:0;}
+.tl-stem{width:2px;flex:1;background:var(--color-border-tertiary);margin:3px 0;}
+.tl-c{padding:8px 0 14px;}
+.tl-t{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px;}
+.tl-items{display:flex;flex-direction:column;gap:3px;}
+.tl-item{font-size:11px;color:var(--color-text-secondary);display:flex;align-items:flex-start;gap:6px;line-height:1.5;}
+.tl-item .bd{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.bd1{background:#7F77DD;} .bd2{background:#1D9E75;} .bd3{background:#D85A30;}
+.bdg{background:var(--color-text-tertiary);}
+</style>
+
+<div class="wrap">
+
+<!-- MEMBER OVERVIEW -->
+<div class="sec-label"><i class="ti ti-users" aria-hidden="true"></i> Team overview</div>
+<div class="mstrip">
+  <div class="mhead mh1">
+    <div class="mhead-top">
+      <div class="av av1">M1</div>
+      <div class="mname n1">Member 1</div>
+    </div>
+    <div class="mrole r1">Auth & UI Shell</div>
+    <div class="mstats">
+      <span class="mstat ms1">2 APIs</span>
+      <span class="mstat ms1">5 features</span>
+      <span class="mstat ms1">auth.js</span>
+    </div>
+  </div>
+  <div class="mhead mh2">
+    <div class="mhead-top">
+      <div class="av av2">M2</div>
+      <div class="mname n2">Member 2</div>
+    </div>
+    <div class="mrole r2">Live Data APIs</div>
+    <div class="mstats">
+      <span class="mstat ms2">3 APIs</span>
+      <span class="mstat ms2">5 features</span>
+      <span class="mstat ms2">data.js</span>
+    </div>
+  </div>
+  <div class="mhead mh3">
+    <div class="mhead-top">
+      <div class="av av3">M3</div>
+      <div class="mname n3">Member 3</div>
+    </div>
+    <div class="mrole r3">Content APIs & Integration</div>
+    <div class="mstats">
+      <span class="mstat ms3">2 APIs</span>
+      <span class="mstat ms3">5 features</span>
+      <span class="mstat ms3">content.js</span>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBER 1 TABLE -->
+<div class="sec-label"><i class="ti ti-lock" aria-hidden="true"></i> Member 1 — Auth & UI Shell</div>
+<table class="ftable">
+  <thead>
+    <tr><th style="width:28px"></th><th style="width:160px">Feature</th><th>What to build</th><th>API used</th><th style="width:120px">HTTP call</th><th style="width:70px">File</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><div class="who w1">M1</div></td>
+      <td>
+        <div class="feat-name">Registration form</div>
+        <div class="feat-desc">Name, email, gender, home country inputs</div>
+      </td>
+      <td>HTML form with 4 fields. On submit, POST to GoRest with a JSON body. Show success/error message. Save user to localStorage on success.</td>
+      <td>
+        <span class="api-tag at-purple">GoRest</span>
+      </td>
+      <td>
+        <span class="method post">POST</span>
+        <span class="endpoint">gorest.co.in /public/v2/users</span>
+      </td>
+      <td><span class="file-tag">auth.js</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w1">M1</div></td>
+      <td>
+        <div class="feat-name">Login form</div>
+        <div class="feat-desc">Email input, find user by email</div>
+      </td>
+      <td>On submit, GET users filtered by email from GoRest. If found → login. If not found → show "not registered" error. Store user object in localStorage.</td>
+      <td>
+        <span class="api-tag at-purple">GoRest</span>
+      </td>
+      <td>
+        <span class="method get">GET</span>
+        <span class="endpoint">gorest.co.in /public/v2/users ?email=...</span>
+      </td>
+      <td><span class="file-tag">auth.js</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w1">M1</div></td>
+      <td>
+        <div class="feat-name">Session management</div>
+        <div class="feat-desc">Stay logged in on refresh, logout button</div>
+      </td>
+      <td>On page load, check localStorage for saved user. If found → skip auth page, go to dashboard. Logout button clears localStorage and returns to auth page.</td>
+      <td>
+        <span class="api-tag at-purple">GoRest</span>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">+ localStorage</em>
+      </td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">No extra API call — uses saved session</em>
+      </td>
+      <td><span class="file-tag">auth.js</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w1">M1</div></td>
+      <td>
+        <div class="feat-name">Country search</div>
+        <div class="feat-desc">Search bar → country data</div>
+      </td>
+      <td>Input field + Explore button. On search, GET from REST Countries by name. Extract: flag, capital, population, area, languages, currencies, lat/lng, timezones, TLD. Add result to wishlist array.</td>
+      <td>
+        <span class="api-tag at-teal">REST Countries</span>
+      </td>
+      <td>
+        <span class="method get">GET</span>
+        <span class="endpoint">restcountries.com /v3.1/name/{query}</span>
+      </td>
+      <td><span class="file-tag">auth.js</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w1">M1</div></td>
+      <td>
+        <div class="feat-name">Wishlist chips + navbar</div>
+        <div class="feat-desc">Saved destinations UI, user avatar</div>
+      </td>
+      <td>Render a chip per saved country. Click chip → load that country's report. Remove chip → delete from wishlist. Navbar shows user initials avatar + name from GoRest response.</td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">Pure UI — uses data already fetched</em>
+      </td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">No API call needed</em>
+      </td>
+      <td><span class="file-tag">auth.js</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- MEMBER 2 TABLE -->
+<div class="sec-label"><i class="ti ti-cloud" aria-hidden="true"></i> Member 2 — Live Data APIs</div>
+<table class="ftable">
+  <thead>
+    <tr><th style="width:28px"></th><th style="width:160px">Feature</th><th>What to build</th><th>API used</th><th style="width:120px">HTTP call</th><th style="width:70px">File</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><div class="who w2">M2</div></td>
+      <td>
+        <div class="feat-name">Weather card</div>
+        <div class="feat-desc">Temp, wind, rain, high/low</div>
+      </td>
+      <td>Use country's lat/lng from REST Countries. Fetch current weather + daily forecast. Display: current temp °C, wind speed km/h, daily high/low, precipitation, weather icon (map weathercode → emoji). Show timezone label.</td>
+      <td>
+        <span class="api-tag at-blue">Open Meteo</span>
+      </td>
+      <td>
+        <span class="method get">GET</span>
+        <span class="endpoint">/v1/forecast ?latitude=&longitude= &current_weather=true &daily=temperature_2m_max, temperature_2m_min, precipitation_sum &timezone=auto</span>
+      </td>
+      <td><span class="file-tag">data.js</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w2">M2</div></td>
+      <td>
+        <div class="feat-name">Air quality card</div>
+        <div class="feat-desc">PM2.5 index + colour bar</div>
+      </td>
+      <td>Use lat/lng. Fetch nearest PM2.5 sensor reading within 200km radius. Display: numeric value µg/m³, label (Good / Moderate / Unhealthy / Hazardous), animated gradient bar with indicator dot. Color changes with AQ level.</td>
+      <td>
+        <span class="api-tag at-green">OpenAQ</span>
+      </td>
+      <td>
+        <span class="method get">GET</span>
+        <span class="endpoint">/v3/locations ?coordinates=lat,lon &radius=200000 &parameters_id=2 &limit=5</span>
+      </td>
+      <td><span class="file-tag">data.js</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w2">M2</div></td>
+      <td>
+        <div class="feat-name">Currency card</div>
+        <div class="feat-desc">USD → local rate + symbol</div>
+      </td>
+      <td>Read currency code from REST Countries response (e.g. JPY, MAD, EUR). Fetch live exchange rate from USD. Display: currency full name, conversion rate "1 USD = X.XX JPY", currency symbol large. Skip if country uses USD.</td>
+      <td>
+        <span class="api-tag at-amber">Frankfurter</span>
+      </td>
+      <td>
+        <span class="method get">GET</span>
+        <span class="endpoint">frankfurter.app /latest ?from=USD&to={code}</span>
+      </td>
+      <td><span class="file-tag">data.js</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w2">M2</div></td>
+      <td>
+        <div class="feat-name">Data grid layout</div>
+        <div class="feat-desc">CSS grid for all 5 cards</div>
+      </td>
+      <td>Build the responsive CSS grid that holds all 5 data cards (weather, AQ, currency, meal, holidays). Cards auto-fit into 2–3 columns. Each card has: label row with icon, value, sub-label. Hover effect on cards.</td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">Pure CSS layout — no API</em>
+      </td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">No API call needed</em>
+      </td>
+      <td><span class="file-tag">data.js</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w2">M2</div></td>
+      <td>
+        <div class="feat-name">Country header block</div>
+        <div class="feat-desc">Flag, name, meta pills row</div>
+      </td>
+      <td>Above the data grid, render the country header: large flag emoji, official name, common name, and a row of meta pills — region, capital, population, area, languages, TLD. Data comes from REST Countries (already fetched by M1).</td>
+      <td>
+        <span class="api-tag at-teal">REST Countries</span>
+        <em style="font-size:10px;color:var(--color-text-tertiary);display:block;margin-top:2px;">data passed in — no extra call</em>
+      </td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">Reuses M1's fetch result</em>
+      </td>
+      <td><span class="file-tag">data.js</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- MEMBER 3 TABLE -->
+<div class="sec-label"><i class="ti ti-salad" aria-hidden="true"></i> Member 3 — Content APIs & Integration</div>
+<table class="ftable">
+  <thead>
+    <tr><th style="width:28px"></th><th style="width:160px">Feature</th><th>What to build</th><th>API used</th><th style="width:120px">HTTP call</th><th style="width:70px">File</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><div class="who w3">M3</div></td>
+      <td>
+        <div class="feat-name">Holidays card</div>
+        <div class="feat-desc">Upcoming public holidays list</div>
+      </td>
+      <td>Use country's 2-letter code (e.g. JP, MA) from REST Countries. Fetch all public holidays for current year. Filter to only future dates. Show up to 8 upcoming holidays as coloured pills: date + local name. Show count remaining.</td>
+      <td>
+        <span class="api-tag at-teal">Nager.Date</span>
+      </td>
+      <td>
+        <span class="method get">GET</span>
+        <span class="endpoint">date.nager.at /api/v3/PublicHolidays /{year}/{countryCode}</span>
+      </td>
+      <td><span class="file-tag">content.js</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w3">M3</div></td>
+      <td>
+        <div class="feat-name">Local dish card</div>
+        <div class="feat-desc">Meal photo + name + recipe link</div>
+      </td>
+      <td>Map country name to TheMealDB cuisine area (e.g. Japan → Japanese). First GET fetches a list of meals for that area. Pick one randomly. Second GET fetches full meal details by ID. Display: thumbnail photo, meal name, category, link to recipe. Handle countries not in MealDB with a keyword search fallback.</td>
+      <td>
+        <span class="api-tag at-coral">TheMealDB</span>
+      </td>
+      <td>
+        <span class="method get">GET</span>
+        <span class="endpoint">/filter.php?a={area} → pick random idMeal → /lookup.php?i={idMeal}</span>
+      </td>
+      <td><span class="file-tag">content.js</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w3">M3</div></td>
+      <td>
+        <div class="feat-name">Loading & error states</div>
+        <div class="feat-desc">Spinner, fallback messages</div>
+      </td>
+      <td>While all 5 API calls are running in parallel (Promise.allSettled), show a spinner. If any individual API fails, show "No data available" in that card instead of crashing the whole report. Handle CORS errors with helpful message.</td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">All 7 APIs — error handling wrapper</em>
+      </td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">try/catch around all fetches</em>
+      </td>
+      <td><span class="file-tag">content.js</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w3">M3</div></td>
+      <td>
+        <div class="feat-name">GitHub repo + README</div>
+        <div class="feat-desc">Submission requirement</div>
+      </td>
+      <td>Create repo named "passport-travel-dashboard". Push index.html. Write README.md with: group members table, API table (7 rows), REST principles section, instructions to run with python3 -m http.server 8080, and Postman demo script. Email link to lecturer.</td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">No API — project management</em>
+      </td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">GitHub only</em>
+      </td>
+      <td><span class="file-tag">README.md</span></td>
+    </tr>
+    <tr>
+      <td><div class="who w3">M3</div></td>
+      <td>
+        <div class="feat-name">Final integration</div>
+        <div class="feat-desc">Merge all 3 files into one</div>
+      </td>
+      <td>Combine auth.js + data.js + content.js into final index.html. Ensure function names don't clash. Test full user flow: register → login → search Japan → verify all 7 API cards load → test 3 more countries → fix any bugs. Run on localhost:8080.</td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">All 7 APIs — full integration test</em>
+      </td>
+      <td>
+        <em style="font-size:10px;color:var(--color-text-tertiary);">Full end-to-end testing</em>
+      </td>
+      <td><span class="file-tag">index.html</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- API QUICK REF -->
+<div class="sec-label"><i class="ti ti-api" aria-hidden="true"></i> All 7 APIs — quick reference</div>
+<table class="ftable">
+  <thead>
+    <tr><th>#</th><th>API name</th><th>Base URL</th><th>Auth needed?</th><th>Who uses it</th><th>Returns</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="font-weight:500;color:var(--color-text-primary);">1</td>
+      <td><span class="api-tag at-purple">GoRest</span></td>
+      <td style="font-family:var(--font-mono);font-size:10px;">gorest.co.in /public/v2</td>
+      <td><i class="ti ti-check" style="color:#0F6E56;font-size:13px;" aria-hidden="true"></i> Bearer token (free)</td>
+      <td><div class="who w1" style="width:24px;height:24px;font-size:9px;">M1</div></td>
+      <td>User object: id, name, email, gender, status</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500;color:var(--color-text-primary);">2</td>
+      <td><span class="api-tag at-teal">REST Countries</span></td>
+      <td style="font-family:var(--font-mono);font-size:10px;">restcountries.com /v3.1</td>
+      <td><i class="ti ti-x" style="color:var(--color-text-tertiary);font-size:13px;" aria-hidden="true"></i> None</td>
+      <td><div class="who w1" style="width:24px;height:24px;font-size:9px;">M1</div></td>
+      <td>Flag, capital, population, lat/lng, currencies, languages</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500;color:var(--color-text-primary);">3</td>
+      <td><span class="api-tag at-blue">Open Meteo</span></td>
+      <td style="font-family:var(--font-mono);font-size:10px;">api.open-meteo.com /v1</td>
+      <td><i class="ti ti-x" style="color:var(--color-text-tertiary);font-size:13px;" aria-hidden="true"></i> None</td>
+      <td><div class="who w2" style="width:24px;height:24px;font-size:9px;">M2</div></td>
+      <td>Current temp, wind, weathercode, daily max/min, precipitation</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500;color:var(--color-text-primary);">4</td>
+      <td><span class="api-tag at-green">OpenAQ</span></td>
+      <td style="font-family:var(--font-mono);font-size:10px;">api.openaq.org /v3</td>
+      <td><i class="ti ti-x" style="color:var(--color-text-tertiary);font-size:13px;" aria-hidden="true"></i> None</td>
+      <td><div class="who w2" style="width:24px;height:24px;font-size:9px;">M2</div></td>
+      <td>PM2.5 sensor readings near a coordinate</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500;color:var(--color-text-primary);">5</td>
+      <td><span class="api-tag at-amber">Frankfurter</span></td>
+      <td style="font-family:var(--font-mono);font-size:10px;">api.frankfurter.app</td>
+      <td><i class="ti ti-x" style="color:var(--color-text-tertiary);font-size:13px;" aria-hidden="true"></i> None</td>
+      <td><div class="who w2" style="width:24px;height:24px;font-size:9px;">M2</div></td>
+      <td>Live exchange rates between any two currencies</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500;color:var(--color-text-primary);">6</td>
+      <td><span class="api-tag at-teal">Nager.Date</span></td>
+      <td style="font-family:var(--font-mono);font-size:10px;">date.nager.at /api/v3</td>
+      <td><i class="ti ti-x" style="color:var(--color-text-tertiary);font-size:13px;" aria-hidden="true"></i> None</td>
+      <td><div class="who w3" style="width:24px;height:24px;font-size:9px;">M3</div></td>
+      <td>Array of holidays: date, name, localName, type</td>
+    </tr>
+    <tr>
+      <td style="font-weight:500;color:var(--color-text-primary);">7</td>
+      <td><span class="api-tag at-coral">TheMealDB</span></td>
+      <td style="font-family:var(--font-mono);font-size:10px;">themealdb.com /api/json/v1/1</td>
+      <td><i class="ti ti-x" style="color:var(--color-text-tertiary);font-size:13px;" aria-hidden="true"></i> None</td>
+      <td><div class="who w3" style="width:24px;height:24px;font-size:9px;">M3</div></td>
+      <td>Meal name, photo URL, category, area, recipe source URL</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- TIMELINE -->
+<div class="sec-label"><i class="ti ti-calendar-event" aria-hidden="true"></i> Day-by-day timeline to May 15</div>
+<div class="tl">
+
+  <div class="tl-row">
+    <div class="tl-day">Day 1–2<br><span style="font-size:10px;color:var(--color-text-tertiary);">May 8–9</span></div>
+    <div class="tl-lw"><div class="tl-dot bd1"></div><div class="tl-stem"></div></div>
+    <div class="tl-c">
+      <div class="tl-t">Setup — everyone tests their APIs in Postman first</div>
+      <div class="tl-items">
+        <div class="tl-item"><div class="bd bd1"></div><span>M1 — Visit gorest.co.in, sign up, copy token. Test POST /users + GET /users?email= in Postman. Understand the JSON request body format.</span></div>
+        <div class="tl-item"><div class="bd bd2"></div><span>M2 — Test Open Meteo with Tokyo coords (35.6, 139.7). Test OpenAQ same coords. Test Frankfurter USD→JPY. Confirm all 3 return valid JSON.</span></div>
+        <div class="tl-item"><div class="bd bd3"></div><span>M3 — Create GitHub repo, add M1 and M2 as collaborators. Test Nager.Date for JP and Nager.Date for MA. Test TheMealDB filter.php?a=Japanese.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-row">
+    <div class="tl-day">Day 3–5<br><span style="font-size:10px;color:var(--color-text-tertiary);">May 10–12</span></div>
+    <div class="tl-lw"><div class="tl-dot bd2"></div><div class="tl-stem"></div></div>
+    <div class="tl-c">
+      <div class="tl-t">Build — each member codes their own features independently</div>
+      <div class="tl-items">
+        <div class="tl-item"><div class="bd bd1"></div><span>M1 — HTML auth page (register + login tabs), GoRest fetch calls, localStorage session, REST Countries search function, wishlist array + chip UI, navbar with user initials.</span></div>
+        <div class="tl-item"><div class="bd bd2"></div><span>M2 — fetchWeather(), fetchAirQuality(), fetchCurrency() functions + their HTML card templates. CSS grid layout for the 5-card data grid. Country header block with meta pills.</span></div>
+        <div class="tl-item"><div class="bd bd3"></div><span>M3 — fetchHolidays(), fetchMeal() functions + HTML templates. Loading spinner component. Error fallback per card. AREA_MAP object for country→cuisine mapping.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-row">
+    <div class="tl-day">Day 6<br><span style="font-size:10px;color:var(--color-text-tertiary);">May 13</span></div>
+    <div class="tl-lw"><div class="tl-dot bd3"></div><div class="tl-stem"></div></div>
+    <div class="tl-c">
+      <div class="tl-t">Integration — M3 merges all code, everyone tests</div>
+      <div class="tl-items">
+        <div class="tl-item"><div class="bd bd3"></div><span>M3 — Copies M1's auth.js and M2's data.js into index.html in the correct order. Checks for function name conflicts. Runs on python3 -m http.server 8080.</span></div>
+        <div class="tl-item"><div class="bd bd1"></div><span>M1 — Tests: register new user → login → search Japan → check wishlist saves → logout → login again → wishlist still there.</span></div>
+        <div class="tl-item"><div class="bd bd2"></div><span>M2 — Tests all 5 data cards with 5 different countries: Japan, Morocco, France, Brazil, Egypt. Reports any broken cards to M3.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-row">
+    <div class="tl-day">Day 7<br><span style="font-size:10px;color:var(--color-text-tertiary);">May 14</span></div>
+    <div class="tl-lw"><div class="tl-dot bdg"></div><div class="tl-stem"></div></div>
+    <div class="tl-c">
+      <div class="tl-t">Rehearsal — practice the 10-min Postman demo out loud</div>
+      <div class="tl-items">
+        <div class="tl-item"><div class="bd bd1"></div><span>M1 — Rehearses: show GoRest POST body in Postman → show 201 response → show GET with email filter → explain resource URL + Bearer token auth.</span></div>
+        <div class="tl-item"><div class="bd bd2"></div><span>M2 — Rehearses: show Open Meteo GET with lat/lon query params → show AQ JSON → show Frankfurter rate. Explain JSON response format + query parameters.</span></div>
+        <div class="tl-item"><div class="bd bd3"></div><span>M3 — Rehearses: show Nager.Date holidays array → show MealDB two-step fetch. Push final code to GitHub. Email repo link to lecturer before midnight.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-row">
+    <div class="tl-day">May 15<br><span style="font-size:10px;color:var(--color-text-tertiary);">Due date</span></div>
+    <div class="tl-lw"><div class="tl-dot" style="background:#1D9E75;"></div></div>
+    <div class="tl-c" style="padding-bottom:0;">
+      <div class="tl-t" style="color:#085041;">In-class demo — 10 minutes, all 3 members present their own API calls</div>
+    </div>
+  </div>
+
+</div>
+
+</div>

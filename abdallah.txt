@@ -1,0 +1,39 @@
+👨‍💻 Member 2 — APIs & Data Features
+1. GoRest / MockAPI Integration
+Register API
+Login API
+User CRUD operations
+2. REST Countries Feature
+Fetch country data
+Country flag
+Capital
+Population
+Region
+Languages
+Currency
+3. Weather Feature (Open Meteo)
+Current weather
+Temperature
+Wind speed
+Weather condition
+4. Air Quality Feature (OpenAQ)
+AQI data
+Pollution indicators
+Air quality status
+5. Currency Conversion Feature (Frankfurter)
+Convert home currency
+Exchange rates
+Display conversion
+6. Public Holidays Feature (Nager.Date)
+Upcoming holidays
+Holiday dates
+Holiday names
+7. Local Meal Feature (TheMealDB)
+Random local meal
+Meal image
+Meal category
+Recipe instructions
+8. API Utilities
+Axios setup
+Error handling
+Reusable API functions

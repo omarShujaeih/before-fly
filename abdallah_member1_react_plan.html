@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member 1 React Plan - Auth and UI Shell</title>
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --panel: #ffffff;
+      --text: #1f2430;
+      --muted: #657084;
+      --line: #dfe3eb;
+      --purple: #534ab7;
+      --purple-soft: #eeedfe;
+      --teal: #0f6e56;
+      --teal-soft: #e1f5ee;
+      --amber-soft: #faeeda;
+      --amber: #633806;
+      --code: #f3f5f8;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero,
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 28px;
+      background: linear-gradient(135deg, var(--purple-soft), #ffffff 72%);
+      border-color: #afa9ec;
+    }
+
+    .kicker {
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.16;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      max-width: 840px;
+    }
+
+    .subtitle {
+      max-width: 860px;
+      color: var(--muted);
+      margin: 14px 0 0;
+      font-size: 17px;
+    }
+
+    section {
+      padding: 22px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .num {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    code,
+    pre {
+      font-family: "Cascadia Code", Consolas, monospace;
+      background: var(--code);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #202734;
+    }
+
+    code {
+      padding: 2px 5px;
+      font-size: .9em;
+    }
+
+    pre {
+      padding: 14px;
+      overflow: auto;
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 10px 0 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      background: #f8f9fc;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .tag {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tag.teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .callout {
+      background: var(--amber-soft);
+      border: 1px solid #e6b45c;
+      color: var(--amber);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .check {
+      border-left: 4px solid var(--purple);
+    }
+
+    @media (max-width: 820px) {
+      .grid,
+      .grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      section,
+      .hero {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="kicker">Before You Fly - Member 1</div>
+      <h1>Auth and UI Shell React Implementation Plan</h1>
+      <p class="subtitle">
+        This is your separate step-by-step plan for building registration, login, session persistence, protected layout, country search, and wishlist features in the React app.
+      </p>
+    </header>
+
+    <section>
+      <h2>Your Scope</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Features you own</h3>
+          <ul>
+            <li><strong>Registration form:</strong> name, email, gender, home country.</li>
+            <li><strong>Login form:</strong> email lookup using GoRest.</li>
+            <li><strong>Session management:</strong> stay logged in after refresh and logout.</li>
+            <li><strong>UI shell:</strong> navbar, user avatar, protected dashboard layout.</li>
+            <li><strong>Country search:</strong> REST Countries lookup and normalized country object.</li>
+            <li><strong>Wishlist:</strong> destination chips saved in localStorage.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Files to create or edit</h3>
+          <pre>src/services/gorestApi.js
+src/services/countriesApi.js
+src/context/AuthContext.jsx
+src/context/WishlistContext.jsx
+src/components/AppShell/AppShell.jsx
+src/components/ProtectedRoute/ProtectedRoute.jsx
+src/components/CountrySearch/CountrySearch.jsx
+src/components/WishlistChips/WishlistChips.jsx
+src/pages/Register/Register.jsx
+src/pages/Login/Login.jsx
+src/pages/Dashboard/Dashboard.jsx
+src/routes/AppRouter.jsx
+src/index.css</pre>
+        </div>
+      </div>
+      <div class="callout">
+        Put the GoRest token in a local <strong>.env</strong> file as <code>VITE_GOREST_TOKEN=your_token_here</code>. Do not commit the token to GitHub.
+      </div>
+    </section>
+
+    <section>
+      <h2>Build Order</h2>
+      <div class="grid">
+        <div class="card step">
+          <span class="num">1</span>
+          <div>
+            <h3>Understand routing</h3>
+            <p>Read <code>src/routes/AppRouter.jsx</code>. Your existing app already has routes for <code>/login</code>, <code>/register</code>, <code>/dashboard</code>, <code>/profile</code>, and destination details.</p>
+          </div>
+        </div>
+
+        <div class="card step">
+          <span class="num">2</span>
+          <div>
+            <h3>Create API services</h3>
+            <p>Create <code>gorestApi.js</code> and <code>countriesApi.js</code>. Keep fetch code there, not directly inside every page.</p>
+            <div class="tag-row"><span class="tag">registerUser</span><span class="tag">findUserByEmail</span><span class="tag teal">searchCountryByName</span></div>
+          </div>
+        </div>
+
+        <div class="card step">
+          <span class="num">3</span>
+          <div>
+            <h3>Build AuthContext</h3>
+            <p>Create one central place for <code>user</code>, <code>isAuthenticated</code>, <code>login(user)</code>, <code>logout()</code>, and <code>updateUser(user)</code>. Restore the user from <code>bf_user</code> on app load.</p>
+          </div>
+        </div>
+
+        <div class="card step">
+          <span class="num">4</span>
+          <div>
+            <h3>Protect routes</h3>
+            <p>Create <code>ProtectedRoute.jsx</code>. Redirect logged-out users from dashboard/profile/destinations to <code>/login</code>. Redirect logged-in users away from login/register to <code>/dashboard</code>.</p>
+          </div>
+        </div>
+
+        <div class="card step">
+          <span class="num">5</span>
+          <div>
+            <h3>Implement Register</h3>
+            <p>Use controlled inputs. Validate empty fields and email format. POST to GoRest with <code>{ name, email, gender, status: "active" }</code>. Save returned user plus local homeCountry.</p>
+          </div>
+        </div>
+
+        <div class="card step">
+          <span class="num">6</span>
+          <div>
+            <h3>Implement Login</h3>
+            <p>Ask for email only. GET GoRest users filtered by email. If no user exists, show a clear error. If found, save the user and navigate to dashboard.</p>
+          </div>
+        </div>
+
+        <div class="card step">
+          <span class="num">7</span>
+          <div>
+            <h3>Build AppShell</h3>
+            <p>Create the protected app layout: navbar, app name, dashboard/profile links, user initials avatar, user name/email, and logout button.</p>
+          </div>
+        </div>
+
+        <div class="card step">
+          <span class="num">8</span>
+          <div>
+            <h3>Build country search</h3>
+            <p>Add an input and Explore button. Call REST Countries by name, select the first best result, normalize it, and display a preview on the dashboard.</p>
+          </div>
+        </div>
+
+        <div class="card step">
+          <span class="num">9</span>
+          <div>
+            <h3>Build wishlist</h3>
+            <p>Use <code>bf_wishlist</code> in localStorage. Add countries without duplicates, render chips, remove chips, and let chip click reload that destination.</p>
+          </div>
+        </div>
+
+        <div class="card step">
+          <span class="num">10</span>
+          <div>
+            <h3>Connect dashboard</h3>
+            <p>Dashboard should render AppShell, welcome text, CountrySearch, WishlistChips, selected country preview, and a placeholder for Member 2 and Member 3 API cards.</p>
+          </div>
+        </div>
+
+        <div class="card step">
+          <span class="num">11</span>
+          <div>
+            <h3>Add UX states</h3>
+            <p>Every API action needs loading, success, empty, and error states. Disable buttons while requests are running.</p>
+          </div>
+        </div>
+
+        <div class="card step">
+          <span class="num">12</span>
+          <div>
+            <h3>Test and hand off</h3>
+            <p>Run the complete user flow, then give Member 2 and Member 3 the normalized country object contract below.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>API Contracts You Own</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Endpoint</th>
+            <th>Request</th>
+            <th>Success</th>
+            <th>Error handling</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Register</td>
+            <td><code>POST https://gorest.co.in/public/v2/users</code></td>
+            <td><code>{ name, email, gender, status: "active" }</code> plus Bearer token.</td>
+            <td>Save user, add homeCountry locally, navigate to dashboard.</td>
+            <td>422 often means email exists or validation failed. Show API message.</td>
+          </tr>
+          <tr>
+            <td>Login</td>
+            <td><code>GET https://gorest.co.in/public/v2/users?email={email}</code></td>
+            <td>Email query parameter. Include Bearer token if needed for your created users.</td>
+            <td>If array has a user, save the first user and navigate to dashboard.</td>
+            <td>If empty, show "This email is not registered."</td>
+          </tr>
+          <tr>
+            <td>Country search</td>
+            <td><code>GET https://restcountries.com/v3.1/name/{query}</code></td>
+            <td>URL-encoded country name. No token required.</td>
+            <td>Normalize first result and pass it to dashboard/wishlist.</td>
+            <td>404 means country not found. Show a friendly message.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Normalized Country Object for Team Handoff</h2>
+      <p>Member 2 and Member 3 should use this clean object instead of raw REST Countries data.</p>
+      <pre>{
+  code: country.cca2,
+  code3: country.cca3,
+  commonName: country.name.common,
+  officialName: country.name.official,
+  flag: country.flags.png,
+  capital: country.capital?.[0] || "Unknown",
+  population: country.population,
+  area: country.area,
+  languages: Object.values(country.languages || {}),
+  currencies: country.currencies,
+  lat: country.latlng?.[0],
+  lng: country.latlng?.[1],
+  timezones: country.timezones || [],
+  tld: country.tld?.[0] || "",
+  region: country.region,
+  subregion: country.subregion
+}</pre>
+      <div class="callout">
+        Do not rename <code>code</code>, <code>commonName</code>, <code>lat</code>, <code>lng</code>, or <code>currencies</code> after other team members start using them.
+      </div>
+    </section>
+
+    <section>
+      <h2>LocalStorage Rules</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Key</th>
+            <th>Stores</th>
+            <th>When written</th>
+            <th>When cleared</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>bf_user</code></td>
+            <td>Logged-in GoRest user plus local fields like homeCountry.</td>
+            <td>After register success and login success.</td>
+            <td>Logout only.</td>
+          </tr>
+          <tr>
+            <td><code>bf_wishlist</code></td>
+            <td>Array of normalized country objects.</td>
+            <td>When saving or removing wishlist countries.</td>
+            <td>Only if user removes items or clears wishlist.</td>
+          </tr>
+          <tr>
+            <td><code>bf_selected_country</code></td>
+            <td>Most recently opened normalized country object.</td>
+            <td>After country search or chip click.</td>
+            <td>Optional.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Beginner React Notes</h2>
+      <div class="grid three">
+        <div class="card check">
+          <h3>State</h3>
+          <p>Use <code>useState</code> for form values, loading flags, errors, selectedCountry, and local UI state.</p>
+        </div>
+        <div class="card check">
+          <h3>Effects</h3>
+          <p>Use <code>useEffect</code> for restoring localStorage data when the app starts.</p>
+        </div>
+        <div class="card check">
+          <h3>Events</h3>
+          <p>Forms use <code>onSubmit</code>. Non-submit buttons should use <code>type="button"</code>.</p>
+        </div>
+        <div class="card check">
+          <h3>Navigation</h3>
+          <p>Use <code>useNavigate</code> after register, login, and logout.</p>
+        </div>
+        <div class="card check">
+          <h3>Props</h3>
+          <p>Pass selected country data into child components instead of making every component fetch again.</p>
+        </div>
+        <div class="card check">
+          <h3>Services</h3>
+          <p>Keep API calls in service files so pages stay readable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Manual Testing Script</h2>
+      <ol>
+        <li>Run <code>npm run dev</code> and open the Vite local URL.</li>
+        <li>Open <code>/dashboard</code> while logged out. It should redirect to <code>/login</code>.</li>
+        <li>Register with a fake name and unique fake email.</li>
+        <li>Refresh the browser. You should stay logged in.</li>
+        <li>Logout. Confirm <code>bf_user</code> is removed.</li>
+        <li>Login with the same email. Confirm GoRest email search finds the user.</li>
+        <li>Search Japan, Morocco, France, and a wrong value like zzzzzz.</li>
+        <li>Add two countries to wishlist, remove one chip, refresh, and confirm the remaining chip still exists.</li>
+        <li>Run <code>npm run build</code>. If build passes, your work is ready for integration.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Common Mistakes to Avoid</h2>
+      <ul>
+        <li>Do not put the GoRest token directly inside component code. Use <code>import.meta.env.VITE_GOREST_TOKEN</code>.</li>
+        <li>Do not store passwords. This project uses email lookup only because GoRest is a testing API.</li>
+        <li>Do not let one failed API crash the dashboard. Show a visible error message.</li>
+        <li>Do not pass raw REST Countries data everywhere. Normalize it once.</li>
+        <li>Do not rename shared country fields after Member 2 and Member 3 start using them.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Demo Notes for Your Presentation</h2>
+      <ul>
+        <li>Explain that GoRest users are REST resources.</li>
+        <li>Show that register uses <code>POST /public/v2/users</code>.</li>
+        <li>Show that login uses <code>GET /public/v2/users?email=...</code>.</li>
+        <li>Explain Bearer token authentication for GoRest write operations.</li>
+        <li>Explain that REST Countries provides the base country data for the rest of the dashboard.</li>
+        <li>Show localStorage in DevTools to prove session and wishlist persistence.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

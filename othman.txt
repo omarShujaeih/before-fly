@@ -1,0 +1,35 @@
+👨‍💻 Member 1 — Frontend & User System
+1. Authentication System
+Register page
+Login page
+Logout functionality
+Save logged-in user
+Protected routes
+2. Routing & Navigation
+React Router setup
+Navbar
+Navigation between pages
+404 page
+3. Profile Management
+Select home country
+Save home country
+Edit profile
+Store wishlist destinations
+4. Dashboard UI
+Main dashboard layout
+Destination cards
+Responsive design
+Loading states
+Error messages
+5. Destination Details Page
+Single destination page
+Organize sections:
+Weather
+AQI
+Currency
+Holidays
+Meal
+6. State Management
+Context API or Redux
+User session handling
+Wishlist state

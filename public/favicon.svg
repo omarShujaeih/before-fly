@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Before You Fly logo</title>
+  <rect width="128" height="128" rx="28" fill="#FEFCE0"/>
+  <circle cx="61" cy="66" r="43" fill="none" stroke="#1A281E" stroke-width="7"/>
+  <path d="M18 66h86M61 23v86" fill="none" stroke="#1A281E" stroke-width="6" stroke-linecap="round"/>
+  <path d="M32 39c17 13 45 13 62 0M32 93c17-13 45-13 62 0" fill="none" stroke="#748A5E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M43 25c-15 23-15 59 0 82M80 25c15 23 15 59 0 82" fill="none" stroke="#748A5E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M24 80c24 3 54-8 80-39" fill="none" stroke="#C79A13" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 11"/>
+  <circle cx="84" cy="55" r="10" fill="none" stroke="#C79A13" stroke-width="6"/>
+  <path d="M103 23l6 19 19 6-19 6-6 19-6-19-19-6 19-6 6-19z" fill="#C79A13"/>
+</svg>
